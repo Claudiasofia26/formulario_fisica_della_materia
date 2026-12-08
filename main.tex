@@ -1,0 +1,150 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{xcolor}
+
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.6}
+\setlength{\LTpre}{4pt}
+\setlength{\LTpost}{4pt}
+
+% Colonna formula in modo matematico display
+\newcolumntype{F}{>{$\displaystyle}l<{$}}
+% Colonna nome in grassetto
+\newcolumntype{N}{>{\raggedright\arraybackslash\bfseries}p{0.30\textwidth}}
+
+\newcommand{\kB}{k_B}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\pd}[3]{\left.\frac{\partial #1}{\partial #2}\right|_{#3}}
+\newcommand{\avg}[1]{\langle #1\rangle}
+
+\title{\vspace{-1cm}Formulario di Fisica della Materia\\[2pt]\large Meccanica statistica}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.5cm}
+
+%==============================================================
+\section*{1. Concetti di base}
+\begin{longtable}{N F}
+Entropia di Boltzmann & S = \kB \ln\Omega \\
+Entropia di Gibbs & S_G = -\kB \sum_{i=1}^{M} p_i \ln p_i \\
+Parametro $\beta$ & \beta = \frac{1}{\kB T} \\
+Temperatura (definizione termodinamica) & \frac{1}{T} = \pd{S}{U}{N,V} \\
+\end{longtable}
+
+%==============================================================
+\section*{2. Insieme canonico}
+\begin{longtable}{N F}
+Funzione di partizione canonica & e^{1+\lambda} = Z = \sum_j e^{-\beta\epsilon_j} \\
+Probabilit\`a del microstato $j$ & p_j = \frac{e^{-\beta\epsilon_j}}{Z} \\
+\end{longtable}
+
+\subsection*{Grandezze termodinamiche in funzione di $Z$}
+\begin{longtable}{N F}
+Energia interna $U$ & \begin{aligned}[t] \sum_j \epsilon_j p_j = \sum_j \frac{\epsilon_j e^{-\beta\epsilon_j}}{Z}  &= -\frac{\partial\ln Z}{\partial\beta} = -\frac{1}{Z}\frac{\partial Z}{\partial\beta} \end{aligned} \\
+Energia libera di Helmholtz $F$ & -\kB T\ln Z \\
+Entropia $S = -\left(\frac{\partial F}{\partial T}\right)_V = \frac{U-F}{T}$ &
+  \kB\ln Z + \kB T\left(\frac{\partial\ln Z}{\partial T}\right)_V \\
+Pressione $p$ & -\left(\frac{\partial F}{\partial V}\right)_T = -\pd{U}{V}{N,S} = \kB T\left(\frac{\partial\ln Z}{\partial V}\right)_T \\
+Entalpia $H = U + pV$ &
+  \kB T\left[T\left(\frac{\partial\ln Z}{\partial T}\right)_V + V\left(\frac{\partial\ln Z}{\partial V}\right)_T\right] \\
+Energia libera di Gibbs $G = F + pV = H - TS$ &
+  \kB T\left[-\ln Z + V\left(\frac{\partial\ln Z}{\partial V}\right)_T\right] \\
+Capacit\`a termica $C_V = \left(\frac{\partial U}{\partial T}\right)_V$ &
+  \kB T\left[2\left(\frac{\partial\ln Z}{\partial T}\right)_V + T\left(\frac{\partial^2\ln Z}{\partial T^2}\right)_V\right] \\
+\end{longtable}
+
+%==============================================================
+\section*{3. Sistemi di $N$ particelle non interagenti}
+\begin{longtable}{N F}
+Particelle distinguibili & Z_N = (Z_1)^N, \qquad Z = \sum_{\{n_s\}} \frac{N!}{\prod_s n_s!}\, e^{-\beta E_{\{n_s\}}} \\
+Particelle indistinguibili nel limite dell'alta diluizione & Z_N = \frac{Z_N^{\text{non degenere, dist.}}}{N!} = \frac{(Z_1)^N}{N!} \\
+\end{longtable}
+
+\subsection*{Gas monoatomico}
+\begin{longtable}{N F}
+Energia (particella in volume cubico) & E_{n_x,n_y,n_z} = \frac{\pi^2\hbar^2}{2mL^2}\left(n_x^2+n_y^2+n_z^2\right) \\
+Concentrazione quantistica & n_Q = \left(\frac{m\kB T}{2\pi\hbar^2}\right)^{3/2} \\
+Energia libera & F = -N\kB T\ln\!\left(\frac{n_Q V}{N}\right) - N\kB T \\
+Entropia (Sackur--Tetrode) & S = -\pd{F}{T}{N,V} = N\kB\left[\ln\!\left(\frac{n_Q}{n}\right) + \frac{5}{2}\right] \\
+Potenziale chimico & \mu = \pd{F}{N}{T,V} = \kB T\ln\!\left(\frac{N}{n_Q V}\right) \\
+\end{longtable}
+
+%==============================================================
+\section*{4. Insieme grancanonico}
+\begin{longtable}{N F}
+Identit\`a termodinamica & \dd U = T\,\dd S - P\,\dd V + \mu\,\dd N \\
+Funzione di partizione grancanonica & \Xi = \sum_{N=0}^{\infty} e^{\beta\mu N} Z(N), \qquad Z(N) = \sum_j e^{-\beta E_j(N)} \\
+Gran potenziale  & \Phi = \kB T\ln\Xi = \mu\mathcal{N} + TS - U = \mu\mathcal{N} - F \\
+Entropia & S = \pd{\Phi}{T}{\mu,V}, \qquad S = \kB\ln\Xi + \frac{U}{T} - \frac{\mu\mathcal{N}}{T} \\
+Pressione & P = \pd{\Phi}{V}{\mu,T} \\
+Numero medio di particelle & \mathcal{N} = \pd{\Phi}{\mu}{V,T} = \frac{1}{\beta}\frac{\partial\ln\Xi}{\partial\mu} \\
+\end{longtable}
+
+\subsection*{Potenziali termodinamici}
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Nome & Simbolo & Formula & Variabili naturali \\
+\midrule
+Energia interna & $U$ & $U = TS - PV + \mu N$ & $S, V, \{N_i\}$ \\
+Energia di Helmholtz & $F$ & $U - TS$ & $T, V, \{N_i\}$ \\
+Entalpia & $H$ & $U + PV$ & $S, P, \{N_i\}$ \\
+Energia libera di Gibbs & $G$ & $U + PV - TS$ & $T, P, \{N_i\}$ \\
+Grande potenziale & $\Phi$ & $TS + \sum_i\mu_i N_i - U$ & $T, V, \{\mu_i\}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%==============================================================
+\section*{5. Statistiche quantistiche}
+\begin{longtable}{N F}
+Distribuzione di Maxwell--Boltzmann & \avg{n_s} = e^{\beta(\mu-\epsilon_s)} \\
+Gran partizione, fermioni & \Xi_{\text{fermioni}} = 1 + e^{\beta(\mu-\epsilon)} \\
+Gran partizione, bosoni & \Xi_{\text{bosoni}} = \frac{1}{1 - e^{\beta(\mu-\epsilon)}} \\
+Distribuzione di Fermi--Dirac & \avg{n_s} = \frac{1}{e^{\beta(\epsilon_s-\mu)} + 1} \\
+Distribuzione di Bose--Einstein & \avg{n_s} = \frac{1}{e^{\beta(\epsilon_s-\mu)} - 1} \\
+\end{longtable}
+
+\subsection*{Densit\`a degli stati e medie termiche}
+\begin{longtable}{N F}
+Densit\`a degli stati & g(E) = \frac{\dd G}{\dd E} \\
+Particelle libere in scatola cubica & g(E) = \frac{g_s V}{4\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}\sqrt{E} \\
+Numero di particelle & N = \int_0^\infty g(E)\, f(E)\, \dd E \\
+Energia interna & U = \int_0^\infty g(E)\, E\, f(E)\, \dd E \\
+\end{longtable}
+\vspace{-6pt}
+\small dove $f(E)$ \`e la distribuzione di occupazione (Fermi--Dirac o Bose--Einstein).
+\normalsize
+
+%==============================================================
+\section*{6. Gas di Fermi}
+\begin{longtable}{N F}
+Energia di Fermi & \epsilon_F = \frac{\hbar^2}{2m}\left(\frac{6\pi^2 n}{g_s}\right)^{2/3} \\
+Temperatura di Fermi & T_F = \epsilon_F/\kB \\
+Potenziale chimico ($T \ll T_F$) & \mu(T) \approx \epsilon_F\left[1 - \frac{\pi^2}{12}\frac{T^2}{T_F^2}\right] \\
+Energia interna ($T \ll T_F$) & U \approx \frac{3}{5}N\epsilon_F + \frac{\pi^2}{4}\frac{T^2}{T_F^2}N\epsilon_F \\
+Capacit\`a termica ($T \ll T_F$) & C_V = \pd{U}{T}{V} = \frac{\pi^2}{2}N\kB\frac{T}{T_F} \\
+Pressione & P = \frac{2}{3}\frac{U}{V} \\
+\end{longtable}
+
+%==============================================================
+\section*{7. Gas di Bose e condensazione di Bose--Einstein}
+\begin{longtable}{N F}
+Lunghezza d'onda termica & \lambda_T = \frac{h}{\sqrt{2\pi m\kB T}} \\
+Capienza degli stati eccitati & N_{ec}^{\max}(T) = 2.612\, g_s\frac{V}{\lambda_T^3} \ \\
+Numero di bosoni negli stati eccitati ($T<T_0$) & N_{ec} = N\left(\frac{T}{T_0}\right)^{3/2} \\
+Temperatura di condensazione & T_0 = \frac{2\pi\hbar^2}{m\kB}\left(\frac{n}{g_s\,\zeta\!\left(\frac{3}{2}\right)}\right)^{2/3} \\
+Frazione di bosoni nello stato fondamentale ($T<T_0$) & \frac{\avg{N_0}}{N} = 1 - \left(\frac{T}{T_0}\right)^{3/2} \\
+\end{longtable}
+
+\end{document}
